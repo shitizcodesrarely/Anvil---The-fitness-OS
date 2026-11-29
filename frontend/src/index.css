@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+  ANVIL DESIGN TOKENS
+  --------------------
+  Single source of truth for color, type, radius and shadow.
+  Do not introduce one-off hex values or radii in components —
+  extend this file instead.
+*/
+@theme {
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+
+  /* Surfaces */
+  --color-bg: #0c0d0f;
+  --color-surface: #151719;
+  --color-surface-elevated: #1d2023;
+  --color-surface-hover: #23262a;
+
+  /* Structure */
+  --color-border: #2a2d31;
+  --color-border-subtle: #1e2124;
+
+  /* Ink (text) */
+  --color-ink: #eeeff1;
+  --color-ink-muted: #9ba0a8;
+  --color-ink-faint: #5f646c;
+
+  /* Accent — Ember: the forge glow. Used sparingly, for primary
+     actions, active state, and key data highlights only. */
+  --color-ember: #ff6b35;
+  --color-ember-hover: #ff7f4f;
+  --color-ember-muted: #3a2317;
+
+  /* Accent — Steel: cool structural counterpoint. Selection,
+     info states, secondary emphasis. */
+  --color-steel: #6c8eae;
+  --color-steel-muted: #1c2732;
+
+  /* Semantic */
+  --color-success: #4fb477;
+  --color-success-muted: #16261d;
+  --color-warning: #e8a33d;
+  --color-warning-muted: #2b2115;
+  --color-danger: #e5484d;
+  --color-danger-muted: #2c1719;
+
+  /* Radius — deliberately varied by role, not flattened to one value */
+  --radius-xs: 0.25rem; /* 4px  — chips, badges, tags */
+  --radius-sm: 0.5rem; /* 8px  — inputs, buttons */
+  --radius-md: 0.75rem; /* 12px — cards */
+  --radius-lg: 1.25rem; /* 20px — modals, elevated panels */
+
+  /* Shadow — soft and minimal only */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -4px rgb(0 0 0 / 0.45);
+  --shadow-glow: 0 0 0 1px rgb(255 107 53 / 0.4), 0 0 24px -4px rgb(255 107 53 / 0.35);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-ember-muted);
+  color: var(--color-ink);
+}
+
+/* Numeric / stat display — tabular figures so columns of numbers align */
+.font-display {
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

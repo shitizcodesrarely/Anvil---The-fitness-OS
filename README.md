@@ -1,4 +1,55 @@
 # Anvil---The-fitness-OS
+
+## About
+
+ANVIL (The Fitness OS) is a fitness operating system for serious gym users who train consistently and want measurable progress: workout logging, progression, analytics, body metrics, nutrition tracking and achievements. Dark-first, minimal, performance-focused. It is not an AI product.
+
+## Status
+
+Early development.
+
+- **Built:** authentication, app shell, design system, workout logger, exercise library and exercise detail (records, volume chart, history), and workout history (timeline, calendar, search, per-workout comparison with your previous performance).
+- **Built on mock data:** dashboard.
+- **Placeholder pages:** analytics, nutrition, achievements, profile, settings.
+- **Not started:** muscle heatmap, body metrics, social features, mascot.
+
+The built features have been exercised against a real database and in a simulated browser. They have not yet been checked in a real browser, and no automated tests are committed yet.
+
+## Repository layout
+
+| Folder | What it is |
+|---|---|
+| `frontend/` | React 19, Vite, Tailwind CSS 4, React Router, Recharts |
+| `backend/` | Node.js, Express 5, MySQL (mysql2), JWT auth |
+
+Each folder has its own README with details.
+
+## Getting started
+
+You need Node.js (a current LTS release) and a running MySQL server.
+
+Backend:
+
+```bash
+cd backend
+npm install
+cp .env.example .env     # set your DB credentials and a long random JWT_SECRET
+npm run db:init          # creates the database and tables
+npm run db:seed          # loads the exercise library
+npm run dev              # http://localhost:4000
+```
+
+Frontend, in a second terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev              # http://localhost:5173
+```
+
+On Windows, use `copy .env.example .env` instead of `cp`.
+
 ## 🎨 UI/UX Design
 
 ANVIL — The Fitness OS is designed in Figma with a focus on **clean visual hierarchy, intuitive interactions, responsive layouts, and a professional fitness-focused experience**.
@@ -31,3 +82,21 @@ The Figma design serves as the visual source of truth for the implementation, en
 11.https://www.figma.com/make/yGqVy4d36rKKuOfPUhCd14/Create-Unified-Design-System?t=LXOKDDHC2hVkq3mq-1
 
 12.https://www.figma.com/make/4sP1GLVZH2JEIyqmBrBm4Z/Workout-Logger-Design?t=GMd6sgPfqUc0VMwg-1 
+
+
+## Working in VS Code
+
+Open `anvil.code-workspace`. The workspace includes recommended extensions, tasks (install, create
+tables, run backend and frontend together, check before committing) and a backend debug
+configuration. From the repository root, `npm run install:all` installs both projects and
+`npm run check` runs lint, a build and a backend syntax check.
+
+See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the branch, commit and pull request workflow, and for
+how to apply updates safely.
+
+## Known gaps
+
+- The UI and the database schema were built from a written spec and are not yet reconciled with the Figma files above or with the DrawDB diagram.
+- The dashboard reads mock data, not real workouts.
+- No automated tests or CI yet.
+- Before any public use: login rate limiting, token storage review, and an email provider for password reset.
