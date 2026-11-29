@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install all dependencies",
+      "type": "shell",
+      "command": "npm run install:all",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: create tables",
+      "type": "shell",
+      "command": "npm run db:init",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: seed exercises",
+      "type": "shell",
+      "command": "npm run db:seed",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: dev server",
+      "type": "shell",
+      "command": "npm run dev:backend",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "dev", "panel": "dedicated" }
+    },
+    {
+      "label": "Frontend: dev server",
+      "type": "shell",
+      "command": "npm run dev:frontend",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "dev", "panel": "dedicated" }
+    },
+    {
+      "label": "Run ANVIL (backend + frontend)",
+      "dependsOn": ["Backend: dev server", "Frontend: dev server"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Check before committing (lint + build + backend syntax)",
+      "type": "shell",
+      "command": "npm run check",
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

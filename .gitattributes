@@ -1,0 +1,5 @@
+# Keep line endings identical on Windows, macOS and Linux so diffs only show real changes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
